@@ -3,13 +3,11 @@ class SchoolClass{
   final String name;
   final int grade;
   final String? parallelLetter;
-  final String? profile;
 
   const SchoolClass({
     required this.id,
     required this.name,
     required this.grade,
-    this.parallelLetter,
-    this.profile});
+    this.parallelLetter,});
 
 }

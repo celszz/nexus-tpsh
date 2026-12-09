@@ -20,14 +20,13 @@ class DatabaseClassesRepository implements ClassesRepository{
   }
 
   @override
-  Future<SchoolClass> getClassById(String id) async{
+  Future<SchoolClass?> getClassById(String id) async{
     final rawData = await _client
         .from("school_classes")
         .select()
-        .eq("id", id)
-        .limit(1);
+        .eq("id", id);
     final data = rawData.map((item){
-      return SchoolClass(id: item["id"], name: item["name"], grade: item["grade"], parallelLetter: item["parallel_letter"]??Null, profile: item["profile"]??Null);
+      return SchoolClass(id: item["id"], name: item["name"], grade: item["grade"], parallelLetter: item["parallel_letter"], profile: item["profile"]);
     }).toList();
     return data[0];
   }
@@ -38,7 +37,7 @@ class DatabaseClassesRepository implements ClassesRepository{
       .from("school_classes")
       .select();
     final data = rawData.map((item){
-      SchoolClass schoolClass = SchoolClass(id: item["id"], name: item["name"], grade: item["grade"], parallelLetter: item["parallel_letter"]??Null, profile: item["profile"]??Null);
+      SchoolClass schoolClass = SchoolClass(id: item["id"], name: item["name"], grade: item["grade"], parallelLetter: item["parallel_letter"], profile: item["profile"]);
       return schoolClass;
     }).toList();
     return data;

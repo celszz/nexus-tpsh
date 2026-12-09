@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: String.fromEnvironment("DB_URL"),
+    publishableKey: String.fromEnvironment("DB_PUBLISHABLE_KEY"),
+  );
   runApp(const NexusApp());
 }
 
