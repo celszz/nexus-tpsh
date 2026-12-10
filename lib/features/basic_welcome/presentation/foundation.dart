@@ -3,22 +3,38 @@ import 'package:nexus_tpsh/features/basic_welcome/data/network_state_parser.dart
 import 'package:nexus_tpsh/features/basic_welcome/presentation/connection_error.dart';
 import 'package:nexus_tpsh/features/basic_welcome/presentation/loading_screen.dart';
 
-class Foundation extends StatelessWidget {
+class Foundation extends StatefulWidget {
   const Foundation({super.key});
 
   @override
+  State<Foundation> createState() => _FoundationState();
+}
+
+class _FoundationState extends State<Foundation> {
+  late Future<Map<String, bool>> _futureHealthStatus;
+  @override
+  void initState() {
+    super.initState();
+    _futureHealthStatus = checkHealth();
+  }
+  void _retryConnection(){
+    setState(() {
+      _futureHealthStatus = checkHealth();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return FutureBuilder(future: checkHealth(), builder: (context, snapshot){
+    return FutureBuilder(future: _futureHealthStatus, builder: (context, snapshot){
       if (snapshot.connectionState == ConnectionState.waiting){
-        return LoadingScreen(type: LoadingScreenType.loading,);
+        return LoadingScreen(type: LoadingScreenType.loading);
       }
       if (snapshot.hasError){
-        return LoadingScreen(type: LoadingScreenType.error,);
+        return LoadingScreen(type: LoadingScreenType.error);
       }
       if (snapshot.hasData){
-        bool dbHealthy = snapshot.data!["database"]!;
         if (!snapshot.data!["database"]! || !snapshot.data!["auth"]!){
-          return ConnectionError();
+          return ConnectionError(onRetry: _retryConnection,);
         }
         return Text("all req 200 OK");
       }
@@ -26,3 +42,4 @@ class Foundation extends StatelessWidget {
     });
   }
 }
+

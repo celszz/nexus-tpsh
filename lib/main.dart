@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:nexus_tpsh/core/constants/themes/nexus_theme.dart';
 import 'package:nexus_tpsh/core/router/grouter.dart';
 import 'package:nexus_tpsh/features/basic_welcome/presentation/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load();
   await Supabase.initialize(
-    url: String.fromEnvironment('DB_URL'),
-    publishableKey: String.fromEnvironment("DB_PUBLISHABLE_KEY"),
+    url: dotenv.get("DB_URL"),
+    publishableKey: dotenv.get("DB_PUBLISHABLE_KEY"),
   );
+
   runApp(const NexusApp());
 }
 
@@ -17,9 +21,9 @@ class NexusApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: NexusTheme.light,
+      darkTheme: NexusTheme.dark,
+      themeMode: ThemeMode.system,
       routerConfig: applicationRouter,
 
     );
