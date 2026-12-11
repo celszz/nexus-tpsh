@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_tpsh/core/constants/themes/nexus_theme.dart';
 import 'package:nexus_tpsh/core/router/grouter.dart';
-import 'package:nexus_tpsh/features/basic_welcome/presentation/foundation.dart';
+import 'package:nexus_tpsh/features/network_handler/presentation/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -12,7 +12,6 @@ void main() async{
     url: dotenv.get("DB_URL"),
     publishableKey: dotenv.get("DB_PUBLISHABLE_KEY"),
   );
-
   runApp(const NexusApp());
 }
 
@@ -25,7 +24,6 @@ class NexusApp extends StatelessWidget {
       darkTheme: NexusTheme.dark,
       themeMode: ThemeMode.system,
       routerConfig: applicationRouter,
-
     );
   }
 }

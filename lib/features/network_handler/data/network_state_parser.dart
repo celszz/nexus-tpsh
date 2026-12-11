@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'dart:async';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<Map<String, bool>> checkHealth() async {
   String pbKey = dotenv.get("DB_PUBLISHABLE_KEY");
@@ -17,7 +20,6 @@ Future<Map<String, bool>> checkHealth() async {
   };
   Map<String, bool> results = <String, bool>{};
 
-
   await Future.wait(endpoints.entries.map((entry) async {
     try {
       final response = await http.get(Uri.parse(entry.value), headers: headers).timeout(timeout);
@@ -28,7 +30,16 @@ Future<Map<String, bool>> checkHealth() async {
       results[entry.key] = false;
     }
   }));
+  try {
+    final funcResponse = await Supabase.instance.client.functions.invoke("ef-health-check");
+    results["functions"] = funcResponse.data["success"];
+  } catch (_){
+    results["functions"] = false;
+  }
 
-  print(results);
+
+  if (kDebugMode) {
+    print(results);
+  }
   return results;
 }

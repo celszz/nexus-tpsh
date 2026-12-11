@@ -19,15 +19,18 @@ class LoadingScreen extends StatelessWidget {
     if (type == LoadingScreenType.loading){
       return Scaffold(
         appBar: ScaffoldHeader.build(text: "Проверка доступа"),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SizedBox(height: 20, width: 1,),
-              SizedBox(height: 70, width: 70, child: CircularProgressIndicator()),
-              SizedBox(height: 100, width: 1,),
-              Text("Пожалуйста, подождите\nИдёт проверка доступности необходимых серверов\nЭто может занять до 30 секунд", style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center,)
-            ],
+        body: Container(
+          padding: EdgeInsetsGeometry.all(30),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                SizedBox(height: 20, width: 1,),
+                SizedBox(height: 70, width: 70, child: CircularProgressIndicator()),
+                SizedBox(height: 100, width: 1,),
+                Text("Пожалуйста, подождите\nИдёт проверка доступности необходимых серверов\nЭто может занять до 30 секунд", style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center)
+              ],
+            ),
           ),
         ),
       );

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nexus_tpsh/shared/widgets/scaffold_header.dart';
 import 'package:flutter/services.dart';
 
@@ -50,7 +49,6 @@ class ConnectionError extends StatelessWidget {
                 ),
                 SizedBox(height: 10, width: 1,),
                 Text("Код ошибки для поддержки:\nREQ_ENDPOINTS_UNAVAILABLE", style: Theme.of(context).textTheme.labelMedium, textAlign: TextAlign.center,),
-
               ],
             ),
           )
